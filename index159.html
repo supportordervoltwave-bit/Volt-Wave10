@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<!-- Google Search Console Verification -->
+<meta name="google-site-verification" content="google77823d40bdab32ec">
+<title>Volt Wave | Arduino • Components • AI Robotics</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  :root {
+    --neon-blue: #00d4ff;
+    --neon-cyan: #00ffee;
+    --neon-purple: #7b2fff;
+    --neon-gold: #ffb347;
+    --dark-bg: #020815;
+    --card-bg: rgba(0, 212, 255, 0.05);
+    --glass: rgba(0, 212, 255, 0.08);
+    --border: rgba(0, 212, 255, 0.2);
+    --text: #e0f7ff;
+    --muted: #6b8fa3;
+    --success: #00ff88;
+    --error: #ff3d71;
+    --glow: 0 0 20px rgba(0,212,255,0.4), 0 0 60px rgba(0,212,255,0.15);
+    --glow-strong: 0 0 30px rgba(0,212,255,0.7), 0 0 80px rgba(0,212,255,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Animated Background */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove { 0%{background-position:0 0} 100%{background-position:60px 60px} }
+
+  .bg-orbs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.15; animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: var(--neon-blue); top: -100px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: var(--neon-purple); bottom: -100px; right: -100px; animation-delay: 3s; }
+  .orb3 { width: 300px; height: 300px; background: var(--neon-cyan); top: 50%; left: 50%; animation-delay: 6s; }
+  @keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+  /* Layout */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+  /* Navbar */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 40px;
+    background: rgba(2,8,21,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 3px; cursor: pointer;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; transition: 0.3s; }
+  .nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 10px rgba(0,212,255,0.5); }
+  .search-cart { display: flex; align-items: center; gap: 20px; }
+  .search-box {
+    display: flex; background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+    border-radius: 40px; overflow: hidden;
+  }
+  .search-box input { padding: 8px 16px; background: transparent; border: none; color: white; outline: none; width: 180px; }
+  .search-box button { background: transparent; border: none; color: var(--neon-blue); padding: 8px 16px; cursor: pointer; }
+  .cart-icon {
+    position: relative; font-size: 1.5rem; cursor: pointer; color: var(--neon-blue);
+    background: rgba(0,212,255,0.1); padding: 8px 12px; border-radius: 40px;
+  }
+  .cart-count { position: absolute; top: -4px; right: -4px; background: var(--neon-gold); color: #000; font-size: 0.7rem; font-weight: bold; border-radius: 50%; padding: 2px 6px; }
+
+  /* Hero */
+  .hero {
+    min-height: 85vh; display: flex; align-items: center; text-align: center;
+    padding: 100px 24px 60px; position: relative;
+  }
+  .hero-content { max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; background: rgba(0,212,255,0.1); border: 1px solid var(--border);
+    border-radius: 50px; padding: 6px 18px; font-size: 0.75rem; letter-spacing: 3px;
+    margin-bottom: 28px; color: var(--neon-blue);
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 7vw, 4rem);
+    font-weight: 900; background: linear-gradient(135deg, #fff, var(--neon-blue), var(--neon-cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); margin: 24px 0; line-height: 1.6; }
+  .btn-primary {
+    padding: 14px 32px; border: none; border-radius: 40px;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+    font-family: 'Orbitron', sans-serif; font-weight: 700; cursor: pointer;
+    color: #020815; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+  .btn-outline {
+    padding: 14px 32px; border: 1px solid var(--border); border-radius: 40px;
+    background: transparent; color: var(--neon-blue); font-family: 'Orbitron', sans-serif;
+    cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: rgba(0,212,255,0.1); border-color: var(--neon-blue); }
+
+  /* Category Tabs */
+  .category-tabs {
+    display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 30px;
+    justify-content: center;
+  }
+  .cat-btn {
+    background: rgba(0,0,0,0.5); border: 1px solid var(--border); padding: 8px 22px;
+    border-radius: 40px; font-weight: 600; cursor: pointer; color: var(--text);
+    transition: 0.2s; backdrop-filter: blur(10px);
+  }
+  .cat-btn.active, .cat-btn:hover { background: var(--neon-blue); color: #020815; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0,212,255,0.3); }
+
+  /* Product Grid */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px; margin: 40px 0;
+  }
+  .product-card {
+    background: rgba(0,0,0,0.6); border: 1px solid var(--border); border-radius: 24px;
+    overflow: hidden; transition: all 0.3s; backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--neon-blue); box-shadow: 0 0 30px rgba(0,212,255,0.2); }
+  .product-img {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; background: linear-gradient(135deg, #021020, #041a2a);
+  }
+  .product-info { padding: 20px; }
+  .product-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .product-category { font-size: 0.65rem; color: var(--neon-gold); text-transform: uppercase; letter-spacing: 1px; }
+  .product-price { font-size: 1.3rem; font-weight: 800; color: var(--neon-blue); margin: 8px 0; font-family: 'Orbitron', sans-serif; }
+  .market-price {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+  .price-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,212,255,0.2);
+    border: 1px solid var(--neon-blue);
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 0.65rem;
+    color: var(--neon-cyan);
+  }
+  .add-to-cart {
+    width: 100%; padding: 10px; background: var(--neon-blue); border: none;
+    border-radius: 40px; font-weight: bold; cursor: pointer; transition: 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .add-to-cart:hover { background: var(--neon-cyan); transform: scale(0.98); }
+
+  /* Cart Sidebar */
+  .cart-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); z-index: 1000; visibility: hidden; opacity: 0;
+    transition: 0.2s; backdrop-filter: blur(8px);
+  }
+  .cart-overlay.open { visibility: visible; opacity: 1; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; width: 400px; max-width: 90vw;
+    background: #0a1525; height: 100%; padding: 24px; display: flex;
+    flex-direction: column; border-left: 1px solid var(--border);
+    transform: translateX(100%); transition: 0.3s;
+  }
+  .cart-overlay.open .cart-sidebar { transform: translateX(0); }
+  .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .cart-items-list { flex: 1; overflow-y: auto; }
+  .cart-item { display: flex; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,212,255,0.1); }
+  .cart-item-info { flex: 1; }
+  .cart-item-qty { display: flex; gap: 8px; align-items: center; }
+  .cart-item-qty button { background: rgba(0,212,255,0.2); border: none; width: 28px; border-radius: 8px; cursor: pointer; color: white; }
+  .cart-total { font-size: 1.2rem; font-weight: 800; display: flex; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .checkout-btn { background: var(--neon-gold); border: none; padding: 14px; border-radius: 40px; font-weight: bold; margin-top: 16px; cursor: pointer; width: 100%; color: #020815; }
+
+  /* Order Form Modal */
+  .order-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95); z-index: 1100; visibility: hidden; opacity: 0;
+    transition: 0.3s; backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center;
+  }
+  .order-modal.open { visibility: visible; opacity: 1; }
+  .order-form-container {
+    background: #0a1525; border: 1px solid var(--border); border-radius: 28px;
+    max-width: 550px; width: 90%; max-height: 85vh; overflow-y: auto;
+    padding: 30px; box-shadow: var(--glow-strong);
+  }
+  .order-form-container h2 { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; color: var(--neon-blue); }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .form-input, .form-select {
+    width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+    border-radius: 12px; color: white; font-family: 'Exo 2', sans-serif; outline: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--neon-blue); box-shadow: 0 0 10px rgba(0,212,255,0.3); }
+  .payment-options {
+    display: flex; flex-wrap: wrap; gap: 12px; margin: 15px 0;
+  }
+  .payment-opt {
+    flex: 1; padding: 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+    border-radius: 12px; cursor: pointer; text-align: center; transition: 0.2s;
+  }
+  .payment-opt.selected { border-color: var(--neon-blue); background: rgba(0,212,255,0.15); color: var(--neon-blue); }
+  .order-summary {
+    background: rgba(0,212,255,0.05); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; margin: 20px 0;
+  }
+  .summary-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.9rem; }
+  .submit-order-btn {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+    border: none; border-radius: 40px; font-weight: bold; cursor: pointer;
+    font-family: 'Orbitron', sans-serif; font-size: 0.9rem; margin-top: 10px;
+  }
+  .close-modal { float: right; background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; }
+
+  /* Donation Box Styles */
+  .donation-section {
+    background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,40,60,0.6));
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 40px 30px;
+    margin: 60px 0 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .donation-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.1), transparent);
+    animation: shine 8s infinite;
+  }
+  @keyframes shine {
+    0% { left: -100%; }
+    20% { left: 100%; }
+    100% { left: 100%; }
+  }
+  .donation-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); text-shadow: 0 0 10px var(--neon-blue); }
+    50% { transform: scale(1.05); text-shadow: 0 0 25px var(--neon-cyan); }
+  }
+  .donation-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff, var(--neon-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .donation-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .razorpay-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  /* YouTube Subscribe Widget Styles */
+  .youtube-widget {
+    background: linear-gradient(135deg, rgba(255,0,0,0.08), rgba(0,0,0,0.4));
+    border: 1px solid rgba(255,0,0,0.3);
+    border-radius: 28px;
+    padding: 30px;
+    margin: 40px 0;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .youtube-widget .channel-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .youtube-widget .avatar-icon {
+    background: #ff0000;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+  }
+  .youtube-widget .channel-info h3 {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .youtube-widget .badge-youtube {
+    background: #ff0000;
+    padding: 3px 12px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+  }
+  .youtube-widget .main-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FFFFFF, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .youtube-widget .sub-text {
+    color: #9aaec9;
+    margin-bottom: 1.5rem;
+  }
+  .youtube-widget .email-input {
+    width: 100%;
+    background: #0f1422;
+    border: 1.5px solid #2a3348;
+    border-radius: 28px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: white;
+    outline: none;
+    margin-bottom: 1rem;
+  }
+  .youtube-widget .email-input:focus {
+    border-color: #ff4d4d;
+    box-shadow: 0 0 0 3px rgba(255,0,0,0.2);
+  }
+  .youtube-subscribe-btn {
+    width: 100%;
+    background: linear-gradient(95deg, #ff0000, #cc0000);
+    border: none;
+    padding: 1rem;
+    border-radius: 60px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    margin-bottom: 1rem;
+  }
+  .youtube-subscribe-btn:hover { transform: scale(0.98); background: linear-gradient(95deg, #e60000, #b00000); }
+  .message-area {
+    min-height: 48px;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 40px;
+  }
+  .success-message { background: rgba(0,200,80,0.18); color: #b9ffcf; }
+  .error-message { background: rgba(255,50,50,0.18); color: #ffb5b5; }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; background: rgba(0,0,0,0.4); margin-top: 40px; }
+  .footer-logo { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .price-note { text-align: center; font-size: 0.75rem; color: var(--neon-gold); margin: 20px 0; padding: 8px; background: rgba(255,180,71,0.1); border-radius: 12px; }
+
+  @media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .nav-links { display: none; }
+    .search-box input { width: 100px; }
+    .hero { padding: 100px 16px 40px; }
+    .order-form-container { padding: 20px; }
+    .donation-title { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="scrollToTop()">⚡ VOLT WAVE</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#donation">Support</a></li>
+  </ul>
+  <div class="search-cart">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search 150+ items...">
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="cart-icon" id="cartIcon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ INDIA'S PREMIUM ELECTRONICS HUB</div>
+      <h1 class="hero-title">Volt Wave</h1>
+      <p class="hero-sub">Arduino • ESP32 • Sensors • Motors • AI Kits • Robotics — 200+ components for makers & engineers.</p>
+      <div>
+        <a class="btn-primary" href="#products"><i class="fas fa-microchip"></i> Shop Now</a>
+        <a class="btn-outline" href="#features"><i class="fas fa-waveform"></i> Explore Tech</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="price-note"><i class="fas fa-tags"></i> All prices include GST & shipping | Best prices in India | Market prices updated May 2026</div>
+
+  <!-- Category Filters -->
+  <div class="category-tabs" id="categoryFilters">
+    <button class="cat-btn active" data-cat="all">📦 All</button>
+    <button class="cat-btn" data-cat="arduino">🔵 Arduino</button>
+    <button class="cat-btn" data-cat="esp">🟢 ESP/WiFi</button>
+    <button class="cat-btn" data-cat="raspberry">🍓 Raspberry</button>
+    <button class="cat-btn" data-cat="sensors">🌡️ Sensors</button>
+    <button class="cat-btn" data-cat="motors">⚙️ Motors</button>
+    <button class="cat-btn" data-cat="displays">📺 Displays</button>
+    <button class="cat-btn" data-cat="robotics">🤖 Robotics</button>
+    <button class="cat-btn" data-cat="projects">🚀 Project Kits</button>
+    <button class="cat-btn" data-cat="components">🔌 Components</button>
+  </div>
+
+  <!-- Products Grid -->
+  <div id="productsGrid" class="products-grid"></div>
+</div>
+
+<!-- YouTube Subscribe Widget - Edit Random Channel -->
+<div class="container">
+  <div class="youtube-widget">
+    <div class="channel-badge">
+      <div class="avatar-icon">📹</div>
+      <div class="channel-info">
+        <h3>Edit Random</h3>
+        <p>@Edit_Random-Rg • <span class="badge-youtube">YouTube</span></p>
+      </div>
+    </div>
+    <div class="main-title">🔔 Never miss a video</div>
+    <div class="sub-text">Subscribe to <strong>Edit Random</strong> and get amazing edits, random vibes & exclusive content.</div>
+    <input type="email" id="subscriberEmail" class="email-input" placeholder="your@email.com" autocomplete="email">
+    <button id="subscribeBtn" class="youtube-subscribe-btn">
+      <span>🔴</span> SUBSCRIBE NOW <span>🎬</span>
+    </button>
+    <div id="messageBox" class="message-area"></div>
+    <div style="font-size: 0.7rem; color: #6b7c9e;">⚡ By clicking subscribe, you'll be redirected to YouTube to confirm your subscription.</div>
+  </div>
+</div>
+
+<!-- DONATION SECTION - RAZORPAY PAYMENT BUTTON -->
+<section id="donation" class="container">
+  <div class="donation-section">
+    <div class="donation-icon">❤️</div>
+    <h2 class="donation-title">Support Volt Wave</h2>
+    <p class="donation-desc">Your donation helps us bring more innovative electronics, tutorials, and maker projects to the community. Every contribution matters!</p>
+    <div class="razorpay-container">
+      <form>
+        <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_SsJrGS0zTwN6CG" async> </script>
+      </form>
+    </div>
+    <p style="font-size: 0.7rem; color: var(--muted); margin-top: 16px;">🔒 100% Secure Payment via Razorpay</p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" style="padding: 60px 24px; text-align: center; background: rgba(0,212,255,0.02);">
+  <div class="container">
+    <h2 style="font-family: 'Orbitron'; font-size: 2rem; margin-bottom: 40px; background: linear-gradient(135deg, #fff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Why Choose Volt Wave?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+      <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 20px; padding: 30px;"><i class="fas fa-microchip" style="font-size: 2.5rem; color: var(--neon-blue);"></i><h3 style="margin: 16px 0;">Genuine Components</h3><p style="color: var(--muted);">100% authentic ICs, boards and sensors sourced directly.</p></div>
+      <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 20px; padding: 30px;"><i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--neon-blue);"></i><h3 style="margin: 16px 0;">Fast Shipping</h3><p style="color: var(--muted);">Same-day dispatch | Free delivery above ₹999</p></div>
+      <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 20px; padding: 30px;"><i class="fas fa-headset" style="font-size: 2.5rem; color: var(--neon-blue);"></i><h3 style="margin: 16px 0;">Tech Support</h3><p style="color: var(--muted);">Project assistance & Arduino coding help.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">⚡ VOLT WAVE</div>
+  <div style="margin-top: 12px; color: var(--muted);">Arduino | ESP32 | Raspberry Pi | Sensors | Motors | AI Robots | DIY Kits</div>
+  <div style="margin-top: 20px; font-size: 0.75rem;">© 2025 Volt Wave — India's Trusted Electronics Store | supportorder.voltwave@gmail.com</div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div id="cartOverlay" class="cart-overlay">
+  <div class="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button id="closeCartBtn" style="background: none; border: none; color: white; font-size: 1.8rem;">&times;</button></div>
+    <div id="cartItemsContainer" class="cart-items-list"></div>
+    <div class="cart-total"><span>Total:</span><span id="cartTotalPrice">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-rupee-sign"></i> Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div id="orderModal" class="order-modal">
+  <div class="order-form-container">
+    <button class="close-modal" id="closeModalBtn">&times;</button>
+    <h2><i class="fas fa-clipboard-list"></i> Complete Your Order</h2>
+    <p style="color: var(--muted); font-size: 0.8rem; margin-bottom: 16px;">Fill details below — order will be sent to supportorder.voltwave@gmail.com</p>
+    
+    <div class="form-group">
+      <label class="form-label">Select Payment Method</label>
+      <div class="payment-options" id="paymentOptions">
+        <div class="payment-opt" data-payment="UPI / GPay">📱 UPI / GPay</div>
+        <div class="payment-opt" data-payment="Debit Card">💳 Debit Card</div>
+        <div class="payment-opt" data-payment="Net Banking">🏦 Net Banking</div>
+        <div class="payment-opt" data-payment="Cash on Delivery">💵 Cash on Delivery</div>
+      </div>
+    </div>
+
+    <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="fullName" placeholder="Your full name"></div>
+    <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" id="phoneNo" placeholder="+91 XXXXXXXXXX"></div>
+    <div class="form-group"><label class="form-label">Street Address</label><input type="text" class="form-input" id="streetAddr" placeholder="House no., Street, Area"></div>
+    <div class="form-group"><label class="form-label">City</label><input type="text" class="form-input" id="city" placeholder="City"></div>
+    <div class="form-group"><label class="form-label">State</label><input type="text" class="form-input" id="state" placeholder="State"></div>
+    <div class="form-group"><label class="form-label">PIN Code</label><input type="text" class="form-input" id="pinCode" placeholder="6-digit PIN"></div>
+    <div class="form-group"><label class="form-label">Email (Order Confirmation)</label><input type="email" class="form-input" id="orderEmail" placeholder="your@email.com"></div>
+
+    <div class="order-summary" id="orderSummaryItems"></div>
+    <button class="submit-order-btn" id="submitOrderBtn"><i class="fas fa-envelope"></i> PLACE ORDER & SEND EMAIL</button>
+    <p style="font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 14px;">🔒 Secure • Order details will be sent to supportorder.voltwave@gmail.com</p>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // PRODUCT DATABASE
+  // ============================================================
+  const products = [
+    { id: 1, name: "Arduino Uno R3", category: "arduino", price: 750, marketPrice: 600, imgIcon: "🔵" },
+    { id: 2, name: "Arduino Nano V3", category: "arduino", price: 350, marketPrice: 195, imgIcon: "🔵" },
+    { id: 3, name: "Arduino Mega 2560", category: "arduino", price: 1330, marketPrice: 1180, imgIcon: "🔵" },
+    { id: 4, name: "Arduino Leonardo", category: "arduino", price: 1550, marketPrice: 1400, imgIcon: "🔵" },
+    { id: 5, name: "Arduino Due", category: "arduino", price: 3350, marketPrice: 3200, imgIcon: "🔵" },
+    { id: 6, name: "Arduino Pro Mini", category: "arduino", price: 900, marketPrice: 750, imgIcon: "🔵" },
+    { id: 7, name: "Arduino Nano Every", category: "arduino", price: 1600, marketPrice: 1450, imgIcon: "🔵" },
+    { id: 8, name: "ESP32 Dev Board", category: "esp", price: 750, marketPrice: 600, imgIcon: "📡" },
+    { id: 9, name: "NodeMCU ESP8266", category: "esp", price: 430, marketPrice: 280, imgIcon: "📡" },
+    { id: 10, name: "ESP32-CAM", category: "esp", price: 1400, marketPrice: 1250, imgIcon: "📷" },
+    { id: 11, name: "Wemos D1 Mini", category: "esp", price: 750, marketPrice: 590, imgIcon: "📡" },
+    { id: 12, name: "Raspberry Pi 5 (8GB)", category: "raspberry", price: 9150, marketPrice: 8990, imgIcon: "🍓" },
+    { id: 13, name: "Raspberry Pi 4 (4GB)", category: "raspberry", price: 5750, marketPrice: 5600, imgIcon: "🍓" },
+    { id: 14, name: "Raspberry Pi Pico", category: "raspberry", price: 600, marketPrice: 450, imgIcon: "🍓" },
+    { id: 15, name: "Ultrasonic HC-SR04", category: "sensors", price: 216, marketPrice: 66, imgIcon: "📡" },
+    { id: 16, name: "PIR Motion Sensor", category: "sensors", price: 470, marketPrice: 320, imgIcon: "👤" },
+    { id: 17, name: "DHT11 Temp/Humidity", category: "sensors", price: 540, marketPrice: 390, imgIcon: "🌡️" },
+    { id: 18, name: "MQ-135 Gas Sensor", category: "sensors", price: 700, marketPrice: 550, imgIcon: "💨" },
+    { id: 19, name: "MPU6050 Gyro+Accel", category: "sensors", price: 640, marketPrice: 490, imgIcon: "⚡" },
+    { id: 20, name: "SG90 Servo Motor", category: "motors", price: 300, marketPrice: 150, imgIcon: "⚙️" },
+    { id: 21, name: "DC Geared 100RPM", category: "motors", price: 700, marketPrice: 550, imgIcon: "⚙️" },
+    { id: 22, name: "Stepper 28BYJ-48", category: "motors", price: 620, marketPrice: 470, imgIcon: "⚙️" },
+    { id: 23, name: "L298N Motor Driver", category: "motors", price: 600, marketPrice: 450, imgIcon: "🔧" },
+    { id: 24, name: "LCD 16x2 I2C", category: "displays", price: 240, marketPrice: 90, imgIcon: "🖥️" },
+    { id: 25, name: "OLED 0.96\"", category: "displays", price: 740, marketPrice: 590, imgIcon: "📟" },
+    { id: 26, name: "Robot Car Chassis", category: "robotics", price: 1040, marketPrice: 890, imgIcon: "🚗" },
+    { id: 27, name: "AI Voice Assistant Robot Kit", category: "projects", price: 8800, marketPrice: 8650, imgIcon: "🤖" },
+    { id: 28, name: "Arduino Radar System Kit", category: "projects", price: 3400, marketPrice: 3250, imgIcon: "🛸" },
+    { id: 29, name: "Smart Home Automation IoT", category: "projects", price: 4740, marketPrice: 4590, imgIcon: "🏠" },
+    { id: 30, name: "Face Recognition Door Lock", category: "projects", price: 6450, marketPrice: 6300, imgIcon: "👁️" },
+    { id: 31, name: "HC-05 Bluetooth Module", category: "components", price: 350, marketPrice: 200, imgIcon: "📶" },
+    { id: 32, name: "Breadboard+Jumper Wires", category: "components", price: 540, marketPrice: 390, imgIcon: "🔌" },
+    { id: 33, name: "RFID RC522 Kit", category: "components", price: 840, marketPrice: 690, imgIcon: "🔑" },
+  ];
+
+  let cart = [];
+  let activeCategory = "all";
+  let searchTerm = "";
+  let selectedPayment = "UPI / GPay";
+
+  function renderProducts() {
+    let filtered = products.filter(p => activeCategory === "all" || p.category === activeCategory);
+    if (searchTerm.trim()) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    const grid = document.getElementById("productsGrid");
+    if (filtered.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px;">🔍 No products found</div>`; return; }
+    grid.innerHTML = filtered.map(prod => `<div class="product-card"><div class="price-badge"><i class="fas fa-tag"></i> Deal</div><div class="product-img">${prod.imgIcon}</div><div class="product-info"><div class="product-category">${prod.category.toUpperCase()}</div><div class="product-title">${prod.name}</div><div class="product-price">₹${prod.price}<span class="market-price">₹${prod.marketPrice}</span></div><button class="add-to-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button></div></div>`).join("");
+    document.querySelectorAll(".add-to-cart").forEach(btn => { btn.addEventListener("click", (e) => { const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); if(product) addToCart(product); }); });
+  }
+
+  function addToCart(product) { const existing = cart.find(item => item.id === product.id); if (existing) existing.quantity++; else cart.push({ ...product, quantity: 1 }); updateCartUI(); saveCart(); document.getElementById("cartOverlay").classList.add("open"); }
+  function updateCartUI() {
+    const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+    document.getElementById("cartCount").innerText = totalItems;
+    const container = document.getElementById("cartItemsContainer");
+    if (cart.length === 0) { container.innerHTML = "<div style='text-align:center; padding:20px;'>Cart empty</div>"; document.getElementById("cartTotalPrice").innerText = "₹0"; return; }
+    let total = 0;
+    container.innerHTML = cart.map((item, idx) => { total += item.price * item.quantity; return `<div class="cart-item"><div class="cart-item-info"><strong>${item.name}</strong><br>₹${item.price}</div><div class="cart-item-qty"><button data-idx="${idx}" data-delta="-1">-</button><span>${item.quantity}</span><button data-idx="${idx}" data-delta="1">+</button><button data-idx="${idx}" data-delta="0" style="background:#ff3d71;">🗑</button></div></div>`; }).join("");
+    document.getElementById("cartTotalPrice").innerText = `₹${total}`;
+    document.querySelectorAll(".cart-item-qty button").forEach(btn => { btn.addEventListener("click", (e) => { const idx = parseInt(btn.dataset.idx); const delta = parseInt(btn.dataset.delta); if (delta === 0) cart.splice(idx, 1); else { const newQty = cart[idx].quantity + delta; if (newQty <= 0) cart.splice(idx, 1); else cart[idx].quantity = newQty; } updateCartUI(); saveCart(); }); });
+  }
+  function saveCart() { localStorage.setItem("voltwave_cart", JSON.stringify(cart)); }
+  function loadCart() { const saved = localStorage.getItem("voltwave_cart"); if (saved) { cart = JSON.parse(saved); updateCartUI(); } }
+
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    if (cart.length === 0) { alert("Your cart is empty! Add some products."); return; }
+    let total = 0; let itemsHtml = `<div class="summary-row"><strong>Item</strong><strong>Qty x Price</strong></div>`;
+    cart.forEach(item => { total += item.price * item.quantity; itemsHtml += `<div class="summary-row"><span>${item.name}</span><span>${item.quantity} x ₹${item.price}</span></div>`; });
+    itemsHtml += `<div class="summary-row" style="border-top:1px solid rgba(0,212,255,0.2); margin-top:8px; padding-top:8px;"><strong>Total Amount</strong><strong>₹${total}</strong></div>`;
+    document.getElementById("orderSummaryItems").innerHTML = itemsHtml;
+    document.getElementById("orderModal").classList.add("open");
+  });
+
+  document.querySelectorAll(".payment-opt").forEach(opt => { opt.addEventListener("click", () => { document.querySelectorAll(".payment-opt").forEach(p => p.classList.remove("selected")); opt.classList.add("selected"); selectedPayment = opt.getAttribute("data-payment"); }); });
+  document.querySelector(".payment-opt").classList.add("selected");
+
+  document.getElementById("submitOrderBtn").addEventListener("click", () => {
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phoneNo").value.trim();
+    const address = document.getElementById("streetAddr").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const state = document.getElementById("state").value.trim();
+    const pin = document.getElementById("pinCode").value.trim();
+    const email = document.getElementById("orderEmail").value.trim();
+    if (!fullName || !phone || !address || !city || !state || !pin || !email) { alert("❌ Please fill all delivery details."); return; }
+    if (pin.length !== 6 || isNaN(pin)) { alert("PIN code must be 6 digits."); return; }
+    let cartItemsText = ""; let total = 0;
+    cart.forEach(item => { total += item.price * item.quantity; cartItemsText += `${item.name} x ${item.quantity} = ₹${item.price * item.quantity}\n`; });
+    const subject = `NEW ORDER from ${fullName} - Volt Wave`;
+    const body = `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n⚡ VOLT WAVE - NEW ORDER RECEIVED\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nCUSTOMER DETAILS\n────────────────\nName        : ${fullName}\nPhone       : ${phone}\nEmail       : ${email}\n\nDELIVERY ADDRESS\n────────────────\nAddress     : ${address}\nCity        : ${city}\nState       : ${state}\nPIN Code    : ${pin}\n\nORDER DETAILS\n─────────────\n${cartItemsText}\n────────────────\nTotal Amount: ₹${total}\n\nPAYMENT METHOD: ${selectedPayment}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nPlease confirm the order at the earliest.\nVolt Wave Tech Store | supportorder.voltwave@gmail.com\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+    window.location.href = `mailto:supportorder.voltwave@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    cart = []; updateCartUI(); saveCart(); document.getElementById("orderModal").classList.remove("open");
+    alert("✅ Order email opened! Please send it to complete your order.");
+    document.getElementById("fullName").value = ""; document.getElementById("phoneNo").value = ""; document.getElementById("streetAddr").value = ""; document.getElementById("city").value = ""; document.getElementById("state").value = ""; document.getElementById("pinCode").value = ""; document.getElementById("orderEmail").value = "";
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("orderModal").classList.remove("open"));
+  document.getElementById("cartOverlay").addEventListener("click", (e) => { if (e.target === document.getElementById("cartOverlay")) document.getElementById("cartOverlay").classList.remove("open"); });
+  document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
+  document.getElementById("cartIcon").addEventListener("click", () => document.getElementById("cartOverlay").classList.add("open"));
+
+  document.querySelectorAll(".cat-btn").forEach(btn => { btn.addEventListener("click", () => { document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeCategory = btn.dataset.cat; renderProducts(); }); });
+  document.getElementById("searchBtn").addEventListener("click", () => { searchTerm = document.getElementById("searchInput").value; renderProducts(); });
+  document.getElementById("searchInput").addEventListener("keyup", (e) => { if(e.key === "Enter") { searchTerm = e.target.value; renderProducts(); } });
+  function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+  // YouTube Subscription Widget Logic
+  const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Edit_Random-Rg";
+  const SUBSCRIBE_CONFIRMATION_URL = "https://www.youtube.com/@Edit_Random-Rg?sub_confirmation=1";
+  function showMessage(msg, type) {
+    const msgDiv = document.getElementById("messageBox");
+    if (!msgDiv) return;
+    msgDiv.classList.remove("success-message", "error-message");
+    msgDiv.classList.add(type === "success" ? "success-message" : "error-message");
+    msgDiv.innerHTML = msg;
+    setTimeout(() => { if (msgDiv.innerHTML === msg) { msgDiv.innerHTML = ""; msgDiv.classList.remove("success-message", "error-message"); } }, 5000);
+  }
+  function isValidEmail(email) { return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(email); }
+  function performSubscribe() {
+    const email = document.getElementById("subscriberEmail").value.trim();
+    if (!email) { showMessage("❌ Please enter your email address.", "error"); return; }
+    if (!isValidEmail(email)) { showMessage("⚠️ Enter a valid email address.", "error"); return; }
+    try {
+      let subscriptions = localStorage.getItem("yt_subscribe_emails");
+      let emailList = subscriptions ? JSON.parse(subscriptions) : [];
+      if (!Array.isArray(emailList)) emailList = [];
+      const existing = emailList.findIndex(e => e.email === email);
+      const record = { email: email, timestamp: new Date().toISOString(), channel: "Edit Random" };
+      if (existing !== -1) emailList[existing] = record;
+      else emailList.push(record);
+      localStorage.setItem("yt_subscribe_emails", JSON.stringify(emailList));
+      localStorage.setItem("last_subscribe_email", email);
+    } catch(e) {}
+    showMessage(`✨ Great! "${email}" recorded. Redirecting to YouTube...`, "success");
+    setTimeout(() => { window.location.href = SUBSCRIBE_CONFIRMATION_URL; }, 800);
+  }
+  document.getElementById("subscribeBtn")?.addEventListener("click", (e) => { e.preventDefault(); performSubscribe(); });
+  document.getElementById("subscriberEmail")?.addEventListener("keypress", (e) => { if (e.key === "Enter") { e.preventDefault(); performSubscribe(); } });
+  try { const lastEmail = localStorage.getItem("last_subscribe_email"); if (lastEmail && document.getElementById("subscriberEmail") && !document.getElementById("subscriberEmail").value) document.getElementById("subscriberEmail").value = lastEmail; } catch(e) {}
+
+  loadCart();
+  renderProducts();
+</script>
+</body>
+</html>
